@@ -1,10 +1,10 @@
-# QuoteLens
+# CurdCompare
 
-> **Project status:** early, AI-assisted, human-directed local prototype. Independent local QA accepted the narrow scope (44 unit tests; 31 executable acceptance checks). Hosted CI, package-registry distribution and production deployment are not yet verified. See [validation and limitations](docs/LOCAL-VALIDATION.md).
+> **Project status:** early, AI-assisted, human-directed offline prototype. Independent local replay of the renamed and hardened implementation passed 59 unit tests, 31 acceptance cases and 14 additional adversarial probes. Exact hosted CI qualification is required for each release revision. No public package-registry distribution or production deployment is claimed. See [validation and limitations](docs/LOCAL-VALIDATION.md).
 
 **Compare travel quotations on the same terms, not just the cheapest headline price.**
 
-QuoteLens is an offline, deterministic Python CLI for reviewing structured travel quotes. It separates required services, optional extras and unresolved costs; checks explicit hard gates such as accessibility and emergency support; normalizes currencies using supplied FX observations; and ranks only fully comparable quotes.
+CurdCompare is an offline, deterministic Python CLI for reviewing structured travel quotes. It separates required services, optional extras and unresolved costs; checks explicit hard gates such as accessibility and emergency support; normalizes currencies using supplied FX observations; and ranks only fully comparable quotes.
 
 It does not contact suppliers, scrape personal data, certify operators, book travel or independently verify evidence.
 
@@ -13,12 +13,12 @@ It does not contact suppliers, scrape personal data, certify operators, book tra
 Python 3.10+; no runtime dependencies.
 
 ```bash
-python -m quotelens examples/synthetic.json
-python -m quotelens examples/synthetic.json --format json --output report.json
+python -m curdcompare examples/synthetic.json
+python -m curdcompare examples/synthetic.json --format json --output report.json
 python -m unittest discover -s tests -v
 ```
 
-Optional local installation: `python -m pip install .`, then use `quotelens` instead of `python -m quotelens`.
+Optional local installation: `python -m pip install .`, then use `curdcompare` instead of `python -m curdcompare`.
 
 Use `--require-comparable` to gate CI: exit 0 means the report generated and at least one eligible quote exists; 2 means invalid input or I/O error; 3 means no eligible quote. Without that option, a successfully generated hold-only report exits 0.
 
@@ -61,7 +61,7 @@ A gate assessment is `pass`, `fail` or `unknown`; only an evidenced, fresh pass 
 
 ## Ranking
 
-Hard gates first. QuoteLens ranks only complete, in-scope, unexpired quotes with current item/gate/rating/FX provenance.
+Hard gates first. CurdCompare ranks only complete, in-scope, unexpired quotes with current item/gate/rating/FX provenance.
 
 ```
 price_points = price_weight * minimum_eligible_cost / quote_cost
@@ -75,12 +75,12 @@ The JSON report contains all supplied provenance (limited to declared evidence f
 
 ## Privacy and limitations
 
-- Fully local, no network requests, no credentials, no transfer of data.
+- Fully local, no network requests, no credentials, no transfer of data. The CLI reads only operator-selected regular JSON files, capped at 1 MiB (1,048,576 bytes) before UTF-8 decoding. Malformed-input and I/O diagnostics use fixed messages and do not echo packet values, IDs, duplicate keys or filesystem paths.
 - JSON fixture is wholly synthetic. Do not commit private quotations, contact details, or traveler documents. Store real packets in `.private/` or outside the repository; exported reports may include sensitive evidence references.
 - Currency conversion must be independently supplied and refreshed. Only canonical uppercase three-letter currency codes are accepted, with no surrounding whitespace; codes are not verified against an ISO database. The implicit base rate is exactly 1 and cannot be overridden.
 - Hard gates and quality rubric must be set by accountable reviewers. A pass means the supplied record meets the structural policy, not that its claims are true.
-- QuoteLens does not detect omitted costs unless those categories were declared required. It is a comparison aid, not a booking recommendation, insurer, agency verifier, or guarantee.
-- CI configuration is provided; remote CI has not run until a real repository receives it.
+- CurdCompare does not detect omitted costs unless those categories were declared required. It is a comparison aid, not a booking recommendation, insurer, agency verifier, or guarantee.
+- Hosted CI must pass for the exact release revision; review the corresponding Actions run rather than treating a historical pass as current evidence.
 
 ## License
 
@@ -95,4 +95,4 @@ Run the separate black-box acceptance suite:
 python evals/run.py --output eval-report.json
 ```
 
-The report is machine-readable and maps scenarios to requirement IDs. Developer-run unit and acceptance results are necessary, not sufficient, for release: independent QA, PM review, and verified remote CI remain required.
+The report is machine-readable and maps scenarios to requirement IDs. Developer-run results are necessary, not sufficient for release. Each new revision requires independent QA, PM review and verified hosted CI; public release and registry distribution are separate decisions.

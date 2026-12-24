@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from quotelens.core import InputError, compare, load
-from quotelens.cli import markdown
+from curdcompare.core import InputError, compare, load
+from curdcompare.cli import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples" / "synthetic.json"
@@ -223,7 +223,7 @@ class CompareTests(unittest.TestCase):
 
 class CliTests(unittest.TestCase):
     def run_cli(self, *args):
-        return subprocess.run([sys.executable, "-m", "quotelens", *map(str,args)],
+        return subprocess.run([sys.executable, "-m", "curdcompare", *map(str,args)],
                               cwd=ROOT, text=True, capture_output=True)
 
     def test_cli_json(self):

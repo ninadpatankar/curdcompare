@@ -1,4 +1,4 @@
-# Contributing to QuoteLens
+# Contributing to CurdCompare
 
 Start with a specific reproducible issue and the documented limitations. For changes, include a small synthetic reproducer, tests for expected and failure behavior, and a concise rationale. Never submit personal data, secrets, or third-party proprietary material.
 

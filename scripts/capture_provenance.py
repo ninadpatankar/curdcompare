@@ -73,8 +73,8 @@ def inventory_vendored():
     return records
 
 OWN_WHEEL_ENTRIES = frozenset({
-    "quotelens/__init__.py", "quotelens/__main__.py", "quotelens/core.py", "quotelens/cli.py",
-    *("quotelens-0.1.0.dist-info/"+p for p in ("METADATA","RECORD","WHEEL","entry_points.txt","licenses/LICENSE","top_level.txt"))
+    "curdcompare/__init__.py", "curdcompare/__main__.py", "curdcompare/core.py", "curdcompare/cli.py",
+    *("curdcompare-0.1.0.dist-info/"+p for p in ("METADATA","RECORD","WHEEL","entry_points.txt","licenses/LICENSE","top_level.txt"))
 })
 def validate_wheel_names(names):
     if len(names)!=len(OWN_WHEEL_ENTRIES) or set(names)!=OWN_WHEEL_ENTRIES:
@@ -86,11 +86,11 @@ def inspect_wheel(path):
         metadata_name=next(n for n in names if n.endswith(".dist-info/METADATA"))
         from email import message_from_bytes
         m=message_from_bytes(z.read(metadata_name))
-        if m["Name"] != "quotelens" or m["Version"] != "0.1.0" or m["License-Expression"] != "MIT":
+        if m["Name"] != "curdcompare" or m["Version"] != "0.1.0" or m["License-Expression"] != "MIT":
             raise ValueError("wheel metadata mismatch")
-        if z.read("quotelens-0.1.0.dist-info/licenses/LICENSE") != (ROOT/"LICENSE").read_bytes():
+        if z.read("curdcompare-0.1.0.dist-info/licenses/LICENSE") != (ROOT/"LICENSE").read_bytes():
             raise ValueError("wheel license differs from project LICENSE")
-        if any(not (n.startswith("quotelens/") or ".dist-info/" in n) for n in names):
+        if any(not (n.startswith("curdcompare/") or ".dist-info/" in n) for n in names):
             raise ValueError("unexpected wheel content")
         actual=m.get_all("Requires-Dist") or []
         if actual != []:
@@ -117,12 +117,12 @@ def bom(packages, artifact, vendor_records):
                                "properties":[{"name":"inventory:role","value":"build-tool-vendored"},
                                              {"name":"inventory:license-verification","value":v["license_review"]}]})
     return {"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
-            "metadata":{"component":{"type":"application","name":"quotelens","version":"0.1.0",
-                                     "bom-ref":"application:quotelens@0.1.0",
+            "metadata":{"component":{"type":"application","name":"curdcompare","version":"0.1.0",
+                                     "bom-ref":"application:curdcompare@0.1.0",
                                      "hashes":[{"alg":"SHA-256","content":artifact["sha256"]}],
                                      "licenses":[{"license":{"id":"MIT"}}]},
                         "properties":[{"name":"inventory:scope","value":"observed local top-level runtime/build tools and pinned CI actions; not full transitive or vendored inventory; schema not independently validated"}]},
-            "components":components,"dependencies":[{"ref":"application:quotelens@0.1.0","dependsOn":[]}]}
+            "components":components,"dependencies":[{"ref":"application:curdcompare@0.1.0","dependsOn":[]}]}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--wheel",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--profile",choices=("local","ci"),default="local");p.add_argument("--wheel-inputs",type=Path);args=p.parse_args()
@@ -148,10 +148,10 @@ def main():
         if len(input_artifacts)!=2 or len(set_rows)!=1 or len(pip_rows)!=1:
             raise ValueError("CI dependency inputs do not match exact name/platform/hash review")
         # Verify the actual installed project's Python module bytes against the replayed wheel.
-        project=md.distribution("quotelens")
+        project=md.distribution("curdcompare")
         with zipfile.ZipFile(args.wheel) as z:
             for name in z.namelist():
-                if name.startswith("quotelens/") and not name.endswith("/"):
+                if name.startswith("curdcompare/") and not name.endswith("/"):
                     if sha(project.locate_file(name).read_bytes())!=sha(z.read(name)):
                         raise ValueError("installed project module differs from replayed wheel")
     

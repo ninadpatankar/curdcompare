@@ -33,7 +33,7 @@ def evidence_line(record: dict | None) -> str:
 
 def markdown(result: dict) -> str:
     c = result["base_currency"]
-    out = ["# QuoteLens comparison", "",
+    out = ["# CurdCompare comparison", "",
            f"Review date: {result['as_of']} · Currency: {c}",
            f"Requested scope: {scope_line(result['scope'])}",
            f"Comparable quotes: {result['comparable_count']}/{result['quote_count']}", "",
@@ -73,8 +73,14 @@ def markdown(result: dict) -> str:
     return "\n".join(out)
 
 
+class SafeArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse otherwise echoes untrusted argument values to stderr.
+        self.exit(2, "curdcompare: invalid command arguments; see --help\n")
+
+
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Compare itemized travel quotes using evidence-backed gates.")
+    parser = SafeArgumentParser(description="Compare itemized travel quotes using evidence-backed gates.")
     parser.add_argument("packet", help="Path to version-1 comparison JSON packet")
     parser.add_argument("--format", choices=["json", "md"], default="md")
     parser.add_argument("--output", type=Path, help="Write report to this new file")
@@ -90,6 +96,13 @@ def main(argv=None) -> int:
         else:
             print(report, end="")
         return 3 if args.require_comparable and not result["comparable_count"] else 0
-    except (InputError, OSError) as exc:
-        print(f"quotelens: {exc}", file=sys.stderr)
+    except InputError as exc:
+        # Core validation errors use fixed field labels and never echo input values.
+        print(f"curdcompare: {exc}", file=sys.stderr)
+        return 2
+    except FileExistsError:
+        print("curdcompare: output file already exists; not overwritten", file=sys.stderr)
+        return 2
+    except (OSError, UnicodeError):
+        print("curdcompare: cannot write output report", file=sys.stderr)
         return 2

@@ -42,20 +42,20 @@ jobs:
           cat "$RUNNER_TEMP/provenance/observed-ci.json"
           cat "$RUNNER_TEMP/provenance/bom.cdx.json"
       - run: python -m unittest discover -s tests -v
-      - run: python -m quotelens examples/synthetic.json --require-comparable
+      - run: python -m curdcompare examples/synthetic.json --require-comparable
       - run: python evals/run.py
       - name: Installed CLI synthetic replay
         run: |
           cd "$RUNNER_TEMP"
-          quotelens --help
-          quotelens "$GITHUB_WORKSPACE/examples/synthetic.json" --format json --require-comparable > passed.json
+          curdcompare --help
+          curdcompare "$GITHUB_WORKSPACE/examples/synthetic.json" --format json --require-comparable > passed.json
           python -c 'import json; assert json.load(open("passed.json"))["comparable_count"]>0'
           python -c 'import json,sys; p=json.load(open(sys.argv[1])); p["quotes"]=[p["quotes"][-1]]; json.dump(p,open("held.json","w"))' "$GITHUB_WORKSPACE/examples/synthetic.json"
           code=0
-          quotelens held.json --format json --require-comparable > held.out || code=$?
+          curdcompare held.json --format json --require-comparable > held.out || code=$?
           test "$code" -eq 3
           python -c 'import json; assert json.load(open("held.out"))["comparable_count"]==0'
           printf 'invalid-json' > bad.json
           code=0
-          quotelens bad.json --require-comparable > bad.out || code=$?
+          curdcompare bad.json --require-comparable > bad.out || code=$?
           test "$code" -eq 2

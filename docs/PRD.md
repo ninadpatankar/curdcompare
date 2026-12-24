@@ -1,10 +1,10 @@
-# QuoteLens product requirements
+# CurdCompare product requirements
 
 **Document status:** v1 MVP scope, written against an existing prototype before the acceptance-evaluation and hardening phase. Publication requires independent QA and product sign-off; this document does not claim the initial prototype was developed PRD-first.
 
 ## Problem and audience
 
-A trip organizer receives several quotations with different currency, dates, meal or transport inclusions, unknown charges, and vendor claims about access and safety. A cheap headline price can conceal exclusions and incomparable scope. QuoteLens gives organizers and QA reviewers a reproducible, auditable way to compare structured, independently collected data without exposing personal information to another service.
+A trip organizer receives several quotations with different currency, dates, meal or transport inclusions, unknown charges, and vendor claims about access and safety. A cheap headline price can conceal exclusions and incomparable scope. CurdCompare gives organizers and QA reviewers a reproducible, auditable way to compare structured, independently collected data without exposing personal information to another service.
 
 ## Goals
 
@@ -17,7 +17,7 @@ A trip organizer receives several quotations with different currency, dates, mea
 
 ## Non-goals
 
-Supplier contact, account login, scraped pricing, financial execution, bookings, automatic certification, independent evidence retrieval, itinerary generation, legal/safety advice, currency market forecasts, or LLM-dependent judging. A reviewer supplies and evaluates evidence; QuoteLens validates completeness and provenance structure only.
+Supplier contact, account login, scraped pricing, financial execution, bookings, automatic certification, independent evidence retrieval, itinerary generation, legal/safety advice, currency market forecasts, or LLM-dependent judging. A reviewer supplies and evaluates evidence; CurdCompare validates completeness and provenance structure only.
 
 ## Functional requirements and acceptance criteria
 
@@ -45,4 +45,4 @@ Independent QA identified canonicalization and numeric parsing, contradictory in
 
 ## Deferred work
 
-Formal versioned JSON Schema, a local UI, encrypted handling of private quote evidence, bounded-size streaming ingestion, more precise traveler fare/room decomposition, multi-currency service items, and independently authorized evidence connectors. These are not claims of current functionality.
+Formal versioned JSON Schema, a local UI, encrypted handling of private quote evidence, finer-grained resource budgets and streaming ingestion, more precise traveler fare/room decomposition, multi-currency service items, and independently authorized evidence connectors. These are not claims of current functionality.

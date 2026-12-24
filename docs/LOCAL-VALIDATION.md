@@ -1,19 +1,18 @@
 # Local validation
 
-Source revision independently reviewed: `641a153731b3b4d99fd4b0cfd3247efa1a07b28b`. The release staging tree preserves its implementation and test files. All examples are synthetic.
+All examples are synthetic. The renamed and hardened implementation passed independent clean local replay on Python 3.12.16:
 
-- Python 3.12.16: 44/44 unit tests passed in a clean archived checkout.
-- Executable acceptance evaluator exited 0. 31/31 independently verified checks.
-- Independent QA and product review accepted **only the documented local prototype scope**.
-- Packaging smoke was independently exercised using locally available build dependencies. Hosted CI and package registries remain unverified.
+- 59/59 unit tests and 31/31 acceptance cases.
+- 14/14 additional independent adversarial probes, including bounded input, malformed/invalid UTF-8, duplicate keys and identifiers, output non-overwrite and non-regular input.
+- Two byte-identical offline wheel builds in the same local environment, and installed CLI synthetic replay outside the source tree. No global reproducibility guarantee is implied.
+- The earlier pre-rename implementation passed 48/48 unit tests and 31/31 acceptance cases on each of Python 3.10.22 and 3.12.16 in hosted CI, with two identical offline wheels per runner. That is historical evidence, not qualification of a later revision.
 
 Reproduce:
 
 ```sh
-python -m pip install .
 python -m unittest discover -s tests -v
 python evals/run.py
-quotelens --help
+python -m curdcompare examples/synthetic.json --require-comparable
 ```
 
-The original builder evidence and QA handoff in this repository are historical. A pre-review pending status there is not evidence of a current failure. No production or real-world service assurance is claimed.
+The checked-in developer acceptance report is historical. See [release handoff](RELEASE.md) and the exact revision's Actions run for hosted qualification. No package registry distribution, production deployment or real-world service assurance is claimed.

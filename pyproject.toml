@@ -3,7 +3,7 @@ requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quotelens"
+name = "curdcompare"
 version = "0.1.0"
 description = "Offline evidence-first travel quote comparison and QA"
 readme = "README.md"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 dependencies = []
 
 [project.scripts]
-quotelens = "quotelens.cli:main"
+curdcompare = "curdcompare.cli:main"
 
 [tool.setuptools]
-packages = ["quotelens"]
+packages = ["curdcompare"]

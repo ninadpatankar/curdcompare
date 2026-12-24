@@ -10,6 +10,7 @@ from typing import Any
 
 ZERO = Decimal("0")
 CENT = Decimal("0.01")
+MAX_INPUT_BYTES = 1024 * 1024
 
 
 class InputError(ValueError):
@@ -20,21 +21,28 @@ def _pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result = {}
     for k, v in pairs:
         if k in result:
-            raise InputError(f"duplicate JSON key: {k}")
+            raise InputError("duplicate JSON key")
         result[k] = v
     return result
 
 
 def load(path: str | Path) -> dict:
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"),
+        packet_path = Path(path)
+        if not packet_path.is_file():
+            raise InputError("cannot read packet: invalid or unreadable JSON")
+        with packet_path.open("rb") as stream:
+            raw = stream.read(MAX_INPUT_BYTES + 1)
+        if len(raw) > MAX_INPUT_BYTES:
+            raise InputError("JSON input exceeds 1 MiB")
+        data = json.loads(raw.decode("utf-8"),
                           object_pairs_hook=_pairs, parse_int=_parse_int,
                           parse_float=_parse_decimal, parse_constant=_reject_constant)
         _validate_unicode(data)
     except InputError:
         raise
     except (OSError, ValueError, UnicodeError, RecursionError, InvalidOperation) as exc:
-        raise InputError(f"cannot read {path}: invalid or unreadable JSON") from exc
+        raise InputError("cannot read packet: invalid or unreadable JSON") from exc
     return obj(data, "document")
 
 
@@ -68,7 +76,7 @@ def _validate_unicode(value: Any) -> None:
 
 
 def _reject_constant(value: str) -> None:
-    raise InputError(f"invalid JSON number: {value}")
+    raise InputError("invalid JSON number")
 
 
 def obj(value: Any, label: str) -> dict:
@@ -210,7 +218,7 @@ def _compare(packet: dict) -> dict:
     for raw_name, value in raw_weights.items():
         key = string(raw_name, "quality criterion")
         if key in weights:
-            raise InputError(f"duplicate normalized quality criterion: {key}")
+            raise InputError("duplicate normalized quality criterion")
         weights[key] = number(value, "quality weight", maximum=Decimal("100"), max_scale=4)
     if price_weight + sum(weights.values(), ZERO) != Decimal("100"):
         raise InputError("weights must total 100")
@@ -221,9 +229,9 @@ def _compare(packet: dict) -> dict:
         if k == base:
             raise InputError("base currency must not have an explicit rate")
         if k in parsed_rates:
-            raise InputError(f"duplicate normalized FX currency: {k}")
-        r = obj(r, f"fx.{k}")
-        rate = number(r.get("base_per_unit"), f"fx.{k}.base_per_unit",
+            raise InputError("duplicate normalized FX currency")
+        r = obj(r, "fx entry")
+        rate = number(r.get("base_per_unit"), "fx entry.base_per_unit",
                       minimum=Decimal("0.0000000001"))
         parsed_rates[k] = (rate, evidence_reason(r.get("evidence"), snapshot, fx_age))
     reports = []
@@ -232,7 +240,7 @@ def _compare(packet: dict) -> dict:
         raw = obj(raw, "quote")
         qid = string(raw.get("id"), "quote.id")
         if qid in ids:
-            raise InputError(f"duplicate quote id: {qid}")
+            raise InputError("duplicate quote id")
         ids.add(qid)
         provider = string(raw.get("provider"), "quote.provider")
         cc = currency(raw.get("currency"), "quote.currency")
@@ -255,7 +263,7 @@ def _compare(packet: dict) -> dict:
             item = obj(item, "item")
             iid = string(item.get("id"), "item.id")
             if iid in item_ids:
-                raise InputError(f"{qid}: duplicate item id {iid}")
+                raise InputError("quote: duplicate item id")
             item_ids.add(iid)
             category = string(item.get("category"), "item.category")
             label = string(item.get("description"), "item.description")
@@ -263,26 +271,26 @@ def _compare(packet: dict) -> dict:
             if category not in required and category not in optional:
                 reasons.append(f"{category}/{iid}: unclassified category")
             if status not in {"firm", "included", "estimate", "excluded", "unknown"}:
-                raise InputError(f"{qid}/{iid}: invalid item status")
+                raise InputError("item: invalid item status")
             if status != "included" and "included_in" in item:
-                raise InputError(f"{qid}/{iid}: only included items may declare included_in")
+                raise InputError("item: only included items may declare included_in")
             # Optional extras are non-comparable by definition: they never enter baseline.
             in_baseline = category not in optional
             amount = None
             if status in {"firm", "estimate"}:
-                unit = number(item.get("unit_cost"), f"{qid}/{iid}.unit_cost")
-                qty = integer(item.get("quantity"), f"{qid}/{iid}.quantity")
+                unit = number(item.get("unit_cost"), "item.unit_cost")
+                qty = integer(item.get("quantity"), "item.quantity")
                 if qty > 100000:
-                    raise InputError(f"{qid}/{iid}: excessive quantity")
+                    raise InputError("item: excessive quantity")
                 amount = unit * qty
                 if in_baseline:
                     total += amount
             else:
                 if "unit_cost" in item or "quantity" in item:
-                    raise InputError(f"{qid}/{iid}: {status} item must not carry a separate price")
+                    raise InputError("item must not carry a separate price")
                 if status == "included":
                     if not isinstance(item.get("included_in"), str) or not item["included_in"].strip():
-                        raise InputError(f"{qid}/{iid}: included item needs included_in")
+                        raise InputError("included item needs included_in")
             if in_baseline and status in {"firm", "included", "estimate"}:
                 covered_cats.add(category)
             if in_baseline and status in {"estimate", "excluded", "unknown"}:
@@ -308,10 +316,10 @@ def _compare(packet: dict) -> dict:
         gate_report = {}
         for gate in gates:
             record = assessments.get(gate, {})
-            record = obj(record, f"gate.{gate}")
-            state = string(record.get("status", "unknown"), f"gate.{gate}.status")
+            record = obj(record, "gate assessment")
+            state = string(record.get("status", "unknown"), "gate.status")
             if state not in {"pass", "fail", "unknown"}:
-                raise InputError(f"{qid}/{gate}: invalid gate status")
+                raise InputError("invalid gate status")
             why = evidence_reason(record.get("evidence"), snapshot, max_age)
             gate_report[gate] = {"status": state, "evidence_issue": why, "evidence": provenance(record.get("evidence"))}
             if state != "pass":
@@ -326,8 +334,8 @@ def _compare(packet: dict) -> dict:
             if not value:
                 reasons.append(f"quality {key}: missing rating")
                 continue
-            value = obj(value, f"quality.{key}")
-            rating = number(value.get("rating"), f"quality.{key}.rating",
+            value = obj(value, "quality assessment")
+            rating = number(value.get("rating"), "quality.rating",
                             maximum=Decimal("100"), max_scale=4)
             why = evidence_reason(value.get("evidence"), snapshot, max_age)
             if why:

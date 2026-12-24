@@ -34,7 +34,7 @@ def mutate(packet, changes):
 
 def run(cases, fixture):
     results = []
-    with tempfile.TemporaryDirectory(prefix="quotelens-eval-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="curdcompare-eval-") as tmp:
         path = Path(tmp) / "packet.json"
         for case in cases:
             packet = copy.deepcopy(fixture)
@@ -44,7 +44,7 @@ def run(cases, fixture):
                 path.write_text('{"schema_version":' + '9'*digits + '}', encoding="utf-8")
             else:
                 path.write_text(json.dumps(packet), encoding="utf-8")
-            command = [sys.executable, "-m", "quotelens", str(path), "--format",
+            command = [sys.executable, "-m", "curdcompare", str(path), "--format",
                        case.get("format", "json"), "--require-comparable"]
             completed = subprocess.run(command, cwd=ROOT, text=True,
                                        capture_output=True, timeout=15)
