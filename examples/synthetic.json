@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "as_of": "2030-01-15",
+    "scope": {
+      "start": "2030-05-12",
+      "end": "2030-05-17",
+      "nights": 5,
+      "travelers": 3,
+      "cabin": "economy"
+    },
+    "base_currency": "USD",
+    "required_categories": [
+      "flights",
+      "lodging",
+      "ground_transport",
+      "meals",
+      "taxes_and_fees"
+    ],
+    "optional_categories": [
+      "optional_wellness"
+    ],
+    "hard_gates": [
+      "accessible_room",
+      "licensed_operator",
+      "written_cancellation",
+      "emergency_support"
+    ],
+    "max_evidence_age_days": 30,
+    "max_fx_age_days": 7,
+    "price_weight": 40,
+    "quality_weights": {
+      "comfort": 20,
+      "trust": 20,
+      "guarantees": 15,
+      "satisfaction": 5
+    }
+  },
+  "fx": {
+    "EUR": {
+      "base_per_unit": "1.10",
+      "evidence": {
+        "source": "Synthetic fixture (not a real supplier)",
+        "observed_on": "2030-01-15",
+        "note": "Hypothetical FX conversion; NOT a live exchange rate"
+      }
+    }
+  },
+  "quotes": [
+    {
+      "id": "a",
+      "provider": "Example Horizon",
+      "currency": "USD",
+      "scope": {
+        "start": "2030-05-12",
+        "end": "2030-05-17",
+        "nights": 5,
+        "travelers": 3,
+        "cabin": "economy"
+      },
+      "valid_through": "2030-01-31",
+      "evidence": {
+        "source": "Synthetic fixture (not a real supplier)",
+        "observed_on": "2030-01-15",
+        "note": "Fictional itemized packet"
+      },
+      "items": [
+        {
+          "id": "1",
+          "category": "flights",
+          "description": "Flights",
+          "status": "firm",
+          "unit_cost": "1000",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "2",
+          "category": "lodging",
+          "description": "Lodging",
+          "status": "firm",
+          "unit_cost": "900",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "3",
+          "category": "ground_transport",
+          "description": "Ground Transport",
+          "status": "firm",
+          "unit_cost": "150",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "4",
+          "category": "meals",
+          "description": "Meals",
+          "status": "firm",
+          "unit_cost": "200",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "5",
+          "category": "taxes_and_fees",
+          "description": "Taxes And Fees",
+          "status": "firm",
+          "unit_cost": "100",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "6",
+          "category": "optional_wellness",
+          "description": "Optional massage",
+          "status": "estimate",
+          "unit_cost": "80",
+          "quantity": 1
+        }
+      ],
+      "gates": {
+        "accessible_room": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for accessible_room"
+          }
+        },
+        "licensed_operator": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for licensed_operator"
+          }
+        },
+        "written_cancellation": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for written_cancellation"
+          }
+        },
+        "emergency_support": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for emergency_support"
+          }
+        }
+      },
+      "quality": {
+        "comfort": {
+          "rating": 70,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "trust": {
+          "rating": 80,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "guarantees": {
+          "rating": 75,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "satisfaction": {
+          "rating": 80,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        }
+      }
+    },
+    {
+      "id": "b",
+      "provider": "Example Meadow",
+      "currency": "EUR",
+      "scope": {
+        "start": "2030-05-12",
+        "end": "2030-05-17",
+        "nights": 5,
+        "travelers": 3,
+        "cabin": "economy"
+      },
+      "valid_through": "2030-01-31",
+      "evidence": {
+        "source": "Synthetic fixture (not a real supplier)",
+        "observed_on": "2030-01-15",
+        "note": "Fictional itemized packet"
+      },
+      "items": [
+        {
+          "id": "1",
+          "category": "flights",
+          "description": "Flights",
+          "status": "firm",
+          "unit_cost": "900",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "2",
+          "category": "lodging",
+          "description": "Lodging",
+          "status": "firm",
+          "unit_cost": "850",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "3",
+          "category": "ground_transport",
+          "description": "Ground Transport",
+          "status": "firm",
+          "unit_cost": "140",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "4",
+          "category": "meals",
+          "description": "Meals",
+          "status": "firm",
+          "unit_cost": "170",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "5",
+          "category": "taxes_and_fees",
+          "description": "Taxes And Fees",
+          "status": "firm",
+          "unit_cost": "100",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "6",
+          "category": "optional_wellness",
+          "description": "Optional massage",
+          "status": "estimate",
+          "unit_cost": "80",
+          "quantity": 1
+        }
+      ],
+      "gates": {
+        "accessible_room": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for accessible_room"
+          }
+        },
+        "licensed_operator": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for licensed_operator"
+          }
+        },
+        "written_cancellation": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for written_cancellation"
+          }
+        },
+        "emergency_support": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for emergency_support"
+          }
+        }
+      },
+      "quality": {
+        "comfort": {
+          "rating": 90,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "trust": {
+          "rating": 95,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "guarantees": {
+          "rating": 95,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "satisfaction": {
+          "rating": 90,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        }
+      }
+    },
+    {
+      "id": "c",
+      "provider": "Example Pebble",
+      "currency": "USD",
+      "scope": {
+        "start": "2030-05-12",
+        "end": "2030-05-17",
+        "nights": 5,
+        "travelers": 3,
+        "cabin": "economy"
+      },
+      "valid_through": "2030-01-31",
+      "evidence": {
+        "source": "Synthetic fixture (not a real supplier)",
+        "observed_on": "2030-01-15",
+        "note": "Fictional itemized packet"
+      },
+      "items": [
+        {
+          "id": "1",
+          "category": "flights",
+          "description": "Flights",
+          "status": "firm",
+          "unit_cost": "600",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "2",
+          "category": "lodging",
+          "description": "Lodging",
+          "status": "firm",
+          "unit_cost": "500",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "3",
+          "category": "ground_transport",
+          "description": "Ground Transport",
+          "status": "firm",
+          "unit_cost": "100",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "4",
+          "category": "meals",
+          "description": "Meals",
+          "status": "firm",
+          "unit_cost": "100",
+          "quantity": 1,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Fixture price for whole party"
+          }
+        },
+        {
+          "id": "5",
+          "category": "taxes_and_fees",
+          "description": "Taxes not quoted",
+          "status": "unknown"
+        },
+        {
+          "id": "6",
+          "category": "optional_wellness",
+          "description": "Optional massage",
+          "status": "estimate",
+          "unit_cost": "80",
+          "quantity": 1
+        }
+      ],
+      "gates": {
+        "accessible_room": {
+          "status": "unknown"
+        },
+        "licensed_operator": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for licensed_operator"
+          }
+        },
+        "written_cancellation": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for written_cancellation"
+          }
+        },
+        "emergency_support": {
+          "status": "pass",
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Example written evidence for emergency_support"
+          }
+        }
+      },
+      "quality": {
+        "comfort": {
+          "rating": 95,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "trust": {
+          "rating": 90,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "guarantees": {
+          "rating": 90,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        },
+        "satisfaction": {
+          "rating": 95,
+          "evidence": {
+            "source": "Synthetic fixture (not a real supplier)",
+            "observed_on": "2030-01-15",
+            "note": "Illustrative reviewer rating"
+          }
+        }
+      }
+    }
+  ]
+}

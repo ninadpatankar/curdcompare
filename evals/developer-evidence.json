@@ -1,0 +1,906 @@
+{
+  "schema_version": 1,
+  "runtime": "3.12.16",
+  "passed": 31,
+  "total": 31,
+  "cases": [
+    {
+      "id": "E01_baseline",
+      "requirements": [
+        "R03",
+        "R06",
+        "R08",
+        "R09"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/comparable_count",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/base_subtotal",
+          "actual": "2350.00",
+          "expected": "2350.00",
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/base_subtotal",
+          "actual": "2376.00",
+          "expected": "2376.00",
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/rank",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/score",
+          "actual": "95.31",
+          "expected": "95.31",
+          "pass": true
+        },
+        {
+          "check": "/by_id/c/rank",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E02_scope_mismatch",
+      "requirements": [
+        "R02"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E03_hidden_fee",
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "unlisted_fee/1: unclassified category",
+            "flights: required category missing"
+          ],
+          "expected": "unclassified category",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E04_optional_excluded_from_baseline",
+      "requirements": [
+        "R04"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/base_subtotal",
+          "actual": "2350.00",
+          "expected": "2350.00",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E05_included_cost_conflict",
+      "requirements": [
+        "R05"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "must not carry a separate price",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E06_included_link",
+      "requirements": [
+        "R05"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/base_subtotal",
+          "actual": "2150.00",
+          "expected": "2150.00",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E07_missing_rate",
+      "requirements": [
+        "R06"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/base_subtotal",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E08_stale_rate",
+      "requirements": [
+        "R06"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "check": "/by_id/b/reasons",
+          "actual": [
+            "EUR: FX evidence is stale"
+          ],
+          "expected": "FX evidence is stale",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E09_unknown_gate",
+      "requirements": [
+        "R07"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/score",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "gate accessible_room: unknown"
+          ],
+          "expected": "gate accessible_room: unknown",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E10_expired_quote",
+      "requirements": [
+        "R07"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "quote has expired"
+          ],
+          "expected": "quote has expired",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E11_future_evidence",
+      "requirements": [
+        "R07"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "flights/1: evidence dated in the future"
+          ],
+          "expected": "evidence dated in the future",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E12_no_rating",
+      "requirements": [
+        "R08"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/score",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "quality trust: missing rating"
+          ],
+          "expected": "missing rating",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E13_negative_price",
+      "requirements": [
+        "R01"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "outside allowed numeric range",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E14_bad_weights",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "weights must total 100",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E15_gate_malformed",
+      "requirements": [
+        "R01"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "expected nonblank text",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E16_vendor_markdown",
+      "requirements": [
+        "R09",
+        "R10"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "&#33;&#91;logo&#93;&#40;",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E17_no_comparables",
+      "requirements": [
+        "R07",
+        "R11"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/comparable_count",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E18_report_provenance",
+      "requirements": [
+        "R09",
+        "R12"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/gates/accessible_room/evidence/source",
+          "actual": "Synthetic fixture (not a real supplier)",
+          "expected": "Synthetic fixture (not a real supplier)",
+          "pass": true
+        },
+        {
+          "check": "/disclaimer",
+          "actual": "Reviewer-entered evidence is not independently verified; held subtotals are incomplete and must not be treated as trip prices.",
+          "expected": "not independently verified",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E19_required_estimate",
+      "requirements": [
+        "R03"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/reasons",
+          "actual": [
+            "flights/1: unresolved estimate cost"
+          ],
+          "expected": "unresolved estimate cost",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E20_fx_base_identity_protected",
+      "requirements": [
+        "R06"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "expected uppercase three-letter currency code",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E21_noncanonical_foreign_fx",
+      "requirements": [
+        "R06"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "expected uppercase three-letter currency code",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E22_duplicate_normalized_weight",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "duplicate normalized quality criterion",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E23_firm_inclusion_reference",
+      "requirements": [
+        "R05"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "only included items may declare included_in",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E24_gfm_autolinks",
+      "requirements": [
+        "R10"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "https&#58;&#47;&#47;example&#46;invalid&#47;unsafe",
+          "pass": true
+        },
+        {
+          "check": "forbidden_text",
+          "expected_absent": "https://example.invalid",
+          "pass": true
+        },
+        {
+          "check": "forbidden_text",
+          "expected_absent": "www.example.invalid",
+          "pass": true
+        },
+        {
+          "check": "forbidden_text",
+          "expected_absent": "x@example.invalid",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E25_weight_excess_precision",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "excessive decimal precision",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E26_actual_scope_validity_json",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/scope/travelers",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/valid_through",
+          "actual": "2030-01-14",
+          "expected": "2030-01-14",
+          "pass": true
+        },
+        {
+          "check": "/by_id/a/eligible",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E27_actual_scope_markdown",
+      "requirements": [
+        "R09"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "Actual quote scope: 2030-05-12 to 2030-05-17; 5 nights; 4 travelers; economy",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E28_oversized_json_integer",
+      "requirements": [
+        "R01"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "JSON integer exceeds 16-digit limit",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E29_explicit_base_fx",
+      "requirements": [
+        "R06"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "base currency must not have an explicit rate",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E30_invalid_unicode",
+      "requirements": [
+        "R01",
+        "R10"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "invalid Unicode scalar",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "E31_actual_validity_markdown",
+      "requirements": [
+        "R09"
+      ],
+      "checks": [
+        {
+          "check": "exit",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "expected_text",
+          "expected": "Valid through: 2030-01-14",
+          "pass": true
+        },
+        {
+          "check": "no_traceback",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "release_status": "developer evaluation only; independent QA and PM review required"
+}

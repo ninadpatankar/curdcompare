@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "E01_baseline",
+      "requirements": [
+        "R03",
+        "R06",
+        "R08",
+        "R09"
+      ],
+      "mutations": [],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/comparable_count",
+          "equals": 2
+        },
+        {
+          "path": "/by_id/a/base_subtotal",
+          "equals": "2350.00"
+        },
+        {
+          "path": "/by_id/b/base_subtotal",
+          "equals": "2376.00"
+        },
+        {
+          "path": "/by_id/b/rank",
+          "equals": 1
+        },
+        {
+          "path": "/by_id/b/score",
+          "equals": "95.31"
+        },
+        {
+          "path": "/by_id/c/rank",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "E02_scope_mismatch",
+      "requirements": [
+        "R02"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/scope/travelers",
+          "value": 4
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/eligible",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "E03_hidden_fee",
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/category",
+          "value": "unlisted_fee"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/eligible",
+          "equals": false
+        },
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "unclassified category"
+        }
+      ]
+    },
+    {
+      "id": "E04_optional_excluded_from_baseline",
+      "requirements": [
+        "R04"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/5/unit_cost",
+          "value": "100000"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/base_subtotal",
+          "equals": "2350.00"
+        }
+      ]
+    },
+    {
+      "id": "E05_included_cost_conflict",
+      "requirements": [
+        "R05"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "2"
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "must not carry a separate price"
+    },
+    {
+      "id": "E06_included_link",
+      "requirements": [
+        "R05"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "2"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/base_subtotal",
+          "equals": "2150.00"
+        },
+        {
+          "path": "/by_id/a/eligible",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "E07_missing_rate",
+      "requirements": [
+        "R06"
+      ],
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "/fx/EUR"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/b/base_subtotal",
+          "equals": null
+        },
+        {
+          "path": "/by_id/b/eligible",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "E08_stale_rate",
+      "requirements": [
+        "R06"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/fx/EUR/evidence/observed_on",
+          "value": "2029-12-01"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/b/eligible",
+          "equals": false
+        },
+        {
+          "path": "/by_id/b/reasons",
+          "contains": "FX evidence is stale"
+        }
+      ]
+    },
+    {
+      "id": "E09_unknown_gate",
+      "requirements": [
+        "R07"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/gates/accessible_room/status",
+          "value": "unknown"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/score",
+          "equals": null
+        },
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "gate accessible_room: unknown"
+        }
+      ]
+    },
+    {
+      "id": "E10_expired_quote",
+      "requirements": [
+        "R07"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/valid_through",
+          "value": "2030-01-14"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "quote has expired"
+        }
+      ]
+    },
+    {
+      "id": "E11_future_evidence",
+      "requirements": [
+        "R07"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/evidence/observed_on",
+          "value": "2031-01-01"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/eligible",
+          "equals": false
+        },
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "evidence dated in the future"
+        }
+      ]
+    },
+    {
+      "id": "E12_no_rating",
+      "requirements": [
+        "R08"
+      ],
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "/quotes/0/quality/trust"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/score",
+          "equals": null
+        },
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "missing rating"
+        }
+      ]
+    },
+    {
+      "id": "E13_negative_price",
+      "requirements": [
+        "R01"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/unit_cost",
+          "value": "-1"
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "outside allowed numeric range"
+    },
+    {
+      "id": "E14_bad_weights",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/policy/price_weight",
+          "value": 35
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "weights must total 100"
+    },
+    {
+      "id": "E15_gate_malformed",
+      "requirements": [
+        "R01"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/gates/accessible_room/status",
+          "value": []
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "expected nonblank text"
+    },
+    {
+      "id": "E16_vendor_markdown",
+      "requirements": [
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/provider",
+          "value": "![logo](https://example.invalid/tracker)"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "&#33;&#91;logo&#93;&#40;"
+    },
+    {
+      "id": "E17_no_comparables",
+      "requirements": [
+        "R07",
+        "R11"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/gates/accessible_room/status",
+          "value": "fail"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/1/gates/accessible_room/status",
+          "value": "fail"
+        }
+      ],
+      "expected_exit": 3,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/comparable_count",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "E18_report_provenance",
+      "requirements": [
+        "R09",
+        "R12"
+      ],
+      "mutations": [],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/gates/accessible_room/evidence/source",
+          "equals": "Synthetic fixture (not a real supplier)"
+        },
+        {
+          "path": "/disclaimer",
+          "contains": "not independently verified"
+        }
+      ]
+    },
+    {
+      "id": "E19_required_estimate",
+      "requirements": [
+        "R03"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/status",
+          "value": "estimate"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/eligible",
+          "equals": false
+        },
+        {
+          "path": "/by_id/a/reasons",
+          "contains": "unresolved estimate cost"
+        }
+      ]
+    },
+    {
+      "id": "E20_fx_base_identity_protected",
+      "requirements": [
+        "R06"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/fx/ USD ",
+          "value": {
+            "base_per_unit": "0.01",
+            "evidence": {
+              "source": "Synthetic fixture (not a real supplier)",
+              "observed_on": "2030-01-15",
+              "note": "Hypothetical FX conversion; NOT a live exchange rate"
+            }
+          }
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "expected uppercase three-letter currency code"
+    },
+    {
+      "id": "E21_noncanonical_foreign_fx",
+      "requirements": [
+        "R06"
+      ],
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "/fx/EUR"
+        },
+        {
+          "op": "set",
+          "path": "/fx/ EUR ",
+          "value": {
+            "base_per_unit": "1.10",
+            "evidence": {
+              "source": "Synthetic fixture (not a real supplier)",
+              "observed_on": "2030-01-15",
+              "note": "Hypothetical FX conversion; NOT a live exchange rate"
+            }
+          }
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "expected uppercase three-letter currency code"
+    },
+    {
+      "id": "E22_duplicate_normalized_weight",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/policy/quality_weights/comfort ",
+          "value": 20
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "duplicate normalized quality criterion"
+    },
+    {
+      "id": "E23_firm_inclusion_reference",
+      "requirements": [
+        "R05"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/included_in",
+          "value": "1"
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "only included items may declare included_in"
+    },
+    {
+      "id": "E24_gfm_autolinks",
+      "requirements": [
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/provider",
+          "value": "https://example.invalid/unsafe www.example.invalid x@example.invalid"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "https&#58;&#47;&#47;example&#46;invalid&#47;unsafe",
+      "forbidden_text": [
+        "https://example.invalid",
+        "www.example.invalid",
+        "x@example.invalid"
+      ]
+    },
+    {
+      "id": "E25_weight_excess_precision",
+      "requirements": [
+        "R01",
+        "R08"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/policy/price_weight",
+          "value": "40.000000000000000000000000001"
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "excessive decimal precision"
+    },
+    {
+      "id": "E26_actual_scope_validity_json",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/scope/travelers",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/valid_through",
+          "value": "2030-01-14"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "json",
+      "assertions": [
+        {
+          "path": "/by_id/a/scope/travelers",
+          "equals": 4
+        },
+        {
+          "path": "/by_id/a/valid_through",
+          "equals": "2030-01-14"
+        },
+        {
+          "path": "/by_id/a/eligible",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "E27_actual_scope_markdown",
+      "requirements": [
+        "R09"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/scope/travelers",
+          "value": 4
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "Actual quote scope: 2030-05-12 to 2030-05-17; 5 nights; 4 travelers; economy"
+    },
+    {
+      "id": "E28_oversized_json_integer",
+      "requirements": [
+        "R01"
+      ],
+      "mutations": [],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "JSON integer exceeds 16-digit limit",
+      "oversized_json_int_digits": 5000
+    },
+    {
+      "id": "E29_explicit_base_fx",
+      "requirements": [
+        "R06"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/fx/USD",
+          "value": {
+            "base_per_unit": "1.10",
+            "evidence": {
+              "source": "Synthetic fixture (not a real supplier)",
+              "observed_on": "2030-01-15",
+              "note": "Hypothetical FX conversion; NOT a live exchange rate"
+            }
+          }
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "base currency must not have an explicit rate"
+    },
+    {
+      "id": "E30_invalid_unicode",
+      "requirements": [
+        "R01",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/provider",
+          "value": "\ud800"
+        }
+      ],
+      "expected_exit": 2,
+      "format": "json",
+      "expected_text": "invalid Unicode scalar"
+    },
+    {
+      "id": "E31_actual_validity_markdown",
+      "requirements": [
+        "R09"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/valid_through",
+          "value": "2030-01-14"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "Valid through: 2030-01-14"
+    }
+  ]
+}
