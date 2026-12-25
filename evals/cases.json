@@ -686,6 +686,600 @@
       "expected_exit": 0,
       "format": "md",
       "expected_text": "Valid through: 2030-01-14"
+    },
+    {
+      "id": "E32_markdown_inclusion_trace",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "2"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;2&quot; |",
+      "forbidden_text": []
+    },
+    {
+      "id": "E33_markdown_dangling_trace",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "missing"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;missing&quot; |",
+      "forbidden_text": []
+    },
+    {
+      "id": "E34_markdown_escaped_ids",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "[x](https://example.invalid)|"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "[x](https://example.invalid)|"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;&#91;x&#93;&#40;https&#58;&#47;&#47;example&#46;invalid&#41;&#124;&quot; |",
+      "forbidden_text": [
+        "[x](https://example.invalid)"
+      ]
+    },
+    {
+      "id": "E35_newline_space_literal_id1",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\nparent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;nparent&quot; |"
+    },
+    {
+      "id": "E35_newline_space_literal_id2",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;u0020parent&quot; |"
+    },
+    {
+      "id": "E35_newline_space_literal_id3",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\nparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\\nparent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;&#92;nparent&quot; |"
+    },
+    {
+      "id": "E35_unicode_separator_literal_id1",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\u2029parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\u2028parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;u2028parent&quot; |"
+    },
+    {
+      "id": "E35_unicode_separator_literal_id2",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\u2029parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\u2029parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;u2029parent&quot; |"
+    },
+    {
+      "id": "E35_unicode_separator_literal_id3",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\u2029parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\u2028parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\\u2028parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;&#92;u2028parent&quot; |"
+    },
+    {
+      "id": "E35_tab_literal_space_id1",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\tparent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;tparent&quot; |"
+    },
+    {
+      "id": "E35_tab_literal_space_id2",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle\\tparent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;&#92;tparent&quot; |"
+    },
+    {
+      "id": "E35_tab_literal_space_id3",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle\\tparent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;u0020parent&quot; |"
+    },
+    {
+      "id": "E36_held_multiline_target",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "missing\nparent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;missing&#92;nparent&quot; |"
+    },
+    {
+      "id": "E37_spaces_visible",
+      "requirements": [
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "mutations": [
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/status",
+          "value": "included"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/unit_cost"
+        },
+        {
+          "op": "delete",
+          "path": "/quotes/0/items/3/quantity"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/0/id",
+          "value": "bundle parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/1/id",
+          "value": "bundle  parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/2/id",
+          "value": "bundle\\u0020parent"
+        },
+        {
+          "op": "set",
+          "path": "/quotes/0/items/3/included_in",
+          "value": "bundle  parent"
+        }
+      ],
+      "expected_exit": 0,
+      "format": "md",
+      "expected_text": "| &quot;4&quot; | Meals | meals | included | baseline | \u2014 | &quot;bundle&#92;u0020&#92;u0020parent&quot; |"
     }
   ]
 }

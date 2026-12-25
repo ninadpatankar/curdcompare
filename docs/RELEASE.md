@@ -1,6 +1,6 @@
 # Release gate and QA handoff
 
-Status: independent local replay of the renamed and hardened implementation passed 59 unit tests, 31 acceptance cases and 14 additional adversarial probes. The pre-rename implementation passed hosted CI separately. A release requires successful hosted CI for the exact revision, PM approval, naming and public-data review, and license-scope review. Local results alone do not authorize publication.
+Status: historical public baseline d8e2236 passed independent local replay of 59 unit tests, 31 acceptance cases and 14 additional adversarial probes. The current maintenance candidate passed developer-run 63 unit tests and 45 acceptance cases; exact candidate independent QA is a separate requirement. The pre-rename implementation passed hosted CI separately. A release requires successful hosted CI for the exact revision, PM approval, naming and public-data review, and license-scope review. Local results alone do not authorize publication.
 
 ## Developer evidence
 

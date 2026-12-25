@@ -43,6 +43,10 @@ The synthetic cases in `evals/cases.json` are independent, black-box CLI checks 
 ### Review-driven hardening (second candidate)
 Independent QA identified canonicalization and numeric parsing, contradictory inclusion, Markdown autolink, and scope disclosure failure cases. This revised candidate must close each finding and rerun the exact-commit independent gates.
 
+## Maintenance: auditable Markdown inclusion links
+
+R05/R09: reviewers using the default human-readable report must see every line item ID and its explicit inclusion target (when present), so that hold reasons and bundled charges can be reconciled without opening the JSON report. IDs are rendered as quoted, reversible JSON string literals (then Markdown-escaped), distinguishing actual line/control separators, single or repeated spaces, and literal escape sequences; ASCII spaces are escaped so HTML whitespace collapsing cannot merge identifiers. The target is a declared ID, not a verified relationship; missing/dangling optional references remain exactly as declared. Preserve numerical comparisons, JSON output, exit codes and safe Markdown escaping for IDs and targets. Mandatory black-box cases: valid included reference, unresolved reference (hold), punctuation-heavy synthetic ID/target with link-like text escaped, distinct newline/space/literal escape IDs, Unicode separators, tab/literal escape IDs and unresolved multiline targets.
+
 ## Deferred work
 
 Formal versioned JSON Schema, a local UI, encrypted handling of private quote evidence, finer-grained resource budgets and streaming ingestion, more precise traveler fare/room decomposition, multi-currency service items, and independently authorized evidence connectors. These are not claims of current functionality.
