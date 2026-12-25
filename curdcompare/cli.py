@@ -19,6 +19,13 @@ def cell(text: object) -> str:
                    else html.escape(ch) for ch in raw)
 
 
+def identifier_cell(value: str) -> str:
+    # JSON string notation is reversible: newline, space and literal backslash-n
+    # remain distinct, as do Unicode separators. Encode ASCII spaces too because
+    # HTML collapses consecutive spaces. Then escape Markdown structure.
+    return cell(json.dumps(value, ensure_ascii=True).replace(" ", r"\u0020"))
+
+
 def scope_line(scope: dict) -> str:
     return f"{scope['start']} to {scope['end']}; {scope['nights']} nights; {scope['travelers']} travelers; {cell(scope['cabin'])}"
 
@@ -37,6 +44,7 @@ def markdown(result: dict) -> str:
            f"Review date: {result['as_of']} · Currency: {c}",
            f"Requested scope: {scope_line(result['scope'])}",
            f"Comparable quotes: {result['comparable_count']}/{result['quote_count']}", "",
+           "Item and inclusion IDs use quoted JSON string notation; a dash means no inclusion target.", "",
            "| Rank | Provider | Status | Baseline subtotal | Score / 100 |",
            "|---:|---|---|---:|---:|"]
     for q in result["quotes"]:
@@ -52,12 +60,13 @@ def markdown(result: dict) -> str:
                     f"Quote evidence: {evidence_line(q['evidence'])}", ""])
         if q["reasons"]:
             out.extend(["**Reasons on hold**", *[f"- {cell(x)}" for x in q["reasons"]], ""])
-        out.extend(["| Line item | Category | Status | Scope | Subtotal | Evidence |",
-                    "|---|---|---|---|---:|---|"])
+        out.extend(["| Item ID | Line item | Category | Status | Scope | Subtotal | Declared included-in ID | Evidence |",
+                    "|---|---|---|---|---|---:|---|---|"])
         for i in q["items"]:
             amount = "—" if i["amount"] is None else f"{q['currency']} {i['amount']}"
-            out.append(f"| {cell(i['description'])} | {cell(i['category'])} | {i['status']} | "
-                       f"{'baseline' if i['baseline'] else 'optional'} | {amount} | {evidence_line(i['evidence'])} |")
+            target = identifier_cell(i["included_in"]) if i["status"] == "included" else "—"
+            out.append(f"| {identifier_cell(i['id'])} | {cell(i['description'])} | {cell(i['category'])} | {i['status']} | "
+                       f"{'baseline' if i['baseline'] else 'optional'} | {amount} | {target} | {evidence_line(i['evidence'])} |")
         out.extend(["", "**Hard gates**",
                     *[f"- {cell(k)}: {v['status']}" +
                       (f" ({cell(v['evidence_issue'])})" if v["evidence_issue"] else "") +

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from curdcompare.core import InputError, compare, load
-from curdcompare.cli import markdown
+from curdcompare.cli import identifier_cell, markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples" / "synthetic.json"
@@ -84,6 +84,56 @@ class CompareTests(unittest.TestCase):
         row["included_in"] = "2"
         self.assertTrue(self.result("a")["eligible"])
         self.assertEqual(self.result("a")["base_subtotal"], "2150.00")
+
+    def test_markdown_included_line_names_parent_and_id(self):
+        row = self.packet["quotes"][0]["items"][3]
+        row["status"] = "included"
+        del row["unit_cost"], row["quantity"]
+        row["included_in"] = "2"
+        result = compare(self.packet)
+        rendered = markdown(result)
+        self.assertIn("Declared included-in ID", rendered)
+        self.assertIn("| &quot;2&quot; | Lodging | lodging | firm | baseline | USD 900.00 | — |", rendered)
+        self.assertIn("| &quot;4&quot; | Meals | meals | included | baseline | — | &quot;2&quot; |", rendered)
+        self.assertEqual(self.result("a")["base_subtotal"], "2150.00")
+        self.assertTrue(self.result("a")["eligible"])
+
+    def test_markdown_dangling_link_visible_without_promoting_quote(self):
+        row = self.packet["quotes"][0]["items"][3]
+        row["status"] = "included"
+        del row["unit_cost"], row["quantity"]
+        row["included_in"] = "unknown-parent"
+        rendered = markdown(compare(self.packet))
+        self.assertIn("| &quot;4&quot; | Meals | meals | included | baseline | — | &quot;unknown-parent&quot; |", rendered)
+        self.assertIn("included cost not linked to a firm baseline item", rendered)
+        self.assertFalse(self.result("a")["eligible"])
+
+    def test_identifier_cells_are_reversible_and_distinct(self):
+        import html
+        ids = ["bundle\nparent", "bundle parent", "bundle  parent", r"bundle\u0020parent", r"bundle\nparent",
+               "bundle\tparent", r"bundle\tparent", "bundle\u2028parent",
+               "bundle\u2029parent", r"bundle\u2028parent", "—",
+               'quote"|[x](https://example.invalid)', "bundle\x00parent",
+               "bundle\rparent", "bundle\x85parent", "😀"]
+        encoded = [identifier_cell(value) for value in ids]
+        self.assertEqual(len(set(encoded)), len(ids))
+        self.assertEqual([json.loads(html.unescape(x)) for x in encoded], ids)
+        self.assertTrue(all("\n" not in x and "|" not in x and " " not in x for x in encoded))
+
+    def test_markdown_distinguishes_similar_parent_ids(self):
+        items = self.packet["quotes"][0]["items"]
+        ids = ["bundle\nparent", "bundle parent", r"bundle\nparent"]
+        for item, value in zip(items, ids):
+            item["id"] = value
+        row = items[3]
+        row["status"] = "included"
+        del row["unit_cost"], row["quantity"]
+        row["included_in"] = ids[0]
+        report = markdown(compare(self.packet))
+        for value, label in zip(ids, ["Flights", "Lodging", "Ground Transport"]):
+            self.assertIn(f"| {identifier_cell(value)} | {label} |", report)
+        self.assertIn(f"| &quot;4&quot; | Meals | meals | included | baseline | — | {identifier_cell(ids[0])} |", report)
+        self.assertTrue(self.result("a")["eligible"])
 
     def test_included_line_reference_invalid(self):
         row = self.packet["quotes"][0]["items"][3]

@@ -1,6 +1,6 @@
 # CurdCompare
 
-> **Project status:** early, AI-assisted, human-directed offline prototype. Independent local replay of the renamed and hardened implementation passed 59 unit tests, 31 acceptance cases and 14 additional adversarial probes. Exact hosted CI qualification is required for each release revision. No public package-registry distribution or production deployment is claimed. See [validation and limitations](docs/LOCAL-VALIDATION.md).
+> **Project status:** early, AI-assisted, human-directed offline prototype. Historical baseline d8e2236 passed independent local replay: 59 unit tests, 31 acceptance cases and 14 additional adversarial probes. This revision has developer-run maintenance tests (63 unit tests, 45 cases); independent replay is a separate gate. Exact hosted CI qualification is required for each release revision. No public package-registry distribution or production deployment is claimed. See [validation and limitations](docs/LOCAL-VALIDATION.md).
 
 **Compare travel quotations on the same terms, not just the cheapest headline price.**
 
@@ -71,7 +71,7 @@ score = price_points + quality_points
 
 Weights total 100. Cost is computed with Decimal, rounded only for display. Ranking uses unrounded score, then cost, then stable quote ID. Prices are always compared relative to the cheapest *eligible* quote; a quote on hold cannot influence price points. Scores are not comparable across different packets.
 
-The JSON report contains all supplied provenance (limited to declared evidence fields), line items, ranking details and hold reasons. Markdown provides a readable price, actual scope, quote expiry, evidence source/date and blocker report. Vendor-supplied text is escaped to prevent inline links and GFM bare URL/email autolinks. Source evidence itself is not opened or independently verified.
+The JSON report contains all supplied provenance (limited to declared evidence fields), line items, ranking details and hold reasons. Markdown provides a readable price, actual scope, quote expiry, evidence source/date and blocker report, including item IDs and declared inclusion target IDs to reconcile bundled charges and hold reasons. Identifiers are shown as quoted JSON strings (for example, "2"); escaped spaces, control characters and Unicode separators preserve exact identity even when HTML collapses whitespace. A dash indicates no inclusion target. Targets are declarations, not independent verification. Vendor-supplied text is escaped to prevent inline links and GFM bare URL/email autolinks. Source evidence itself is not opened or independently verified.
 
 ## Privacy and limitations
 
